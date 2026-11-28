@@ -156,21 +156,8 @@
 
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-borderSubtle transition-colors">
-    <div class="max-w-4xl mx-auto px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-4">
-      <div>
-        <a href="#home" data-route="home" class="route-trigger group block focus:outline-none">
-          <span class="block font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink group-hover:text-teal transition-colors leading-tight">
-            
-          </span>
-          <span class="block text-xs sm:text-sm text-muted font-normal mt-1">
-           
-          </span>
-          <span class="block text-xs sm:text-sm text-muted font-normal mt-0.5">
-            
-          </span>
-        </a>
-      </div>
-      <nav aria-label="Primary Navigation" class="flex flex-wrap items-center sm:justify-end gap-x-6 sm:gap-x-8 gap-y-2 text-sm sm:text-base font-medium shrink-0">
+    <div class="max-w-4xl mx-auto px-6 sm:px-8 py-5 flex items-center justify-end">
+      <nav aria-label="Primary Navigation" class="flex flex-wrap items-center justify-end gap-x-6 sm:gap-x-8 gap-y-2 text-sm sm:text-base font-medium">
         <a href="#home" data-route="home" class="nav-link route-trigger active text-teal transition-colors py-1">
           Home
         </a>
@@ -194,19 +181,9 @@
     <section id="view-home" class="view-section active visible" aria-labelledby="home-heading">
       <div class="space-y-10">
         <!-- Hero Profile Card -->
-        <div class="flex flex-col sm:flex-row items-start gap-7 sm:gap-9 pb-9 border-b border-borderSubtle">
-          <!-- Portrait Frame -->
-          <div class="w-40 sm:w-48 aspect-[4/5] rounded-xl overflow-hidden bg-teal-light border border-borderSubtle shadow-sm shrink-0">
-            <img
-              src="2511_Ferguson_R_019a.jpg"
-              alt="Robert Douglas Ferguson"
-              onerror="this.onerror=null;this.src='https://placehold.co/400x500/0F5257/FFFFFF?text=Robert+Douglas+Ferguson';"
-              class="w-full h-full object-cover object-top"
-            />
-          </div>
-
+        <div class="flex flex-col-reverse sm:flex-row items-start justify-between gap-7 sm:gap-9 pb-9 border-b border-borderSubtle">
           <!-- Academic Title, Affiliation, Contact & Flags -->
-          <div class="space-y-3.5 text-sm sm:text-base text-ink/90">
+          <div class="space-y-3.5 text-sm sm:text-base text-ink/90 flex-1">
             <div>
               <h1 id="home-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                 Robert Douglas Ferguson
@@ -332,6 +309,16 @@
               <span title="Ireland" role="img" aria-label="Ireland Flag">🇮🇪</span>
             </div>
           </div>
+
+          <!-- Portrait Frame -->
+          <div class="w-40 sm:w-48 aspect-[4/5] rounded-xl overflow-hidden bg-teal-light border border-borderSubtle shadow-sm shrink-0">
+            <img
+              src="2511_Ferguson_R_019a.jpg"
+              alt="Robert Douglas Ferguson"
+              onerror="this.onerror=null;this.src='https://placehold.co/400x500/0F5257/FFFFFF?text=Robert+Douglas+Ferguson';"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
         </div>
 
         <!-- Biography Section -->
@@ -384,17 +371,12 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9.5v3m-1.5-1.5h3" />
                 </svg>
               </div>
-              <div class="flex-grow min-w-0">
-                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                  <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink">
-                    Towards 2035: The Future of Healthcare Libraries and Knowledge Services in Ireland
-                  </h3>
-                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-teal-light text-teal shrink-0">
-                    2026–Present
-                  </span>
-                </div>
+              <div class="flex-grow min-w-0 space-y-3">
+                <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink">
+                  Towards 20235: The Future of Healthcare Libraries and Knowledge Services in Ireland
+                </h3>
                 <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
-                  Independent white paper commissioned by the HSE Library Service to build a strategic roadmap for Ireland's health and social care libraries.
+                  The HSE Library Service commissioned researchers from UCD's School of Information and Communication Studies to write an independent white paper on the future of healthcare library and knowledge services in Ireland. In this project, we're engaging with HSE Library stakeholders and reviewing academic and grey literature to develop a strategic roadmap for delivering equitable, sustainable and evidence-informed library services for Ireland's health and social care system.
                 </p>
               </div>
             </div>
@@ -408,17 +390,30 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
                 </svg>
               </div>
-              <div class="flex-grow min-w-0">
-                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                  <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink">
-                    Personal Recordkeeping While Ageing
-                  </h3>
-                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-teal-light text-teal shrink-0">
-                    2026–Present
-                  </span>
-                </div>
-                <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
-                  Investigating how personal recordkeeping supports older adults' autonomy, functional abilities, decision-making, and social connections to help them age in place.
+              <div class="flex-grow min-w-0 space-y-3 text-sm sm:text-base text-ink/85 leading-relaxed">
+                <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink">
+                  Personal Recordkeeping While Ageing
+                </h3>
+                <p>
+                  The aim of this study is to explore relationships between personal recordkeeping and functional abilities that enable wellbeing in older age and for older adults to age in place. It seeks to understand the supportive role that personal recordkeeping plays in the everyday lives of older adults across the following five domains:
+                </p>
+                <p>
+                  1) How personal recordkeeping helps older adults remain aware of and meet their basic administrative, legal, health, financial, and social needs and obligations;
+                </p>
+                <p>
+                  2) How personal recordkeeping practices supports learning, decision-making, and the development of new skills and capabilities in older age;
+                </p>
+                <p>
+                  3) How personal recordkeeping complements activities related to physical mobility and fitness including motivating and coping with acquired limitations;
+                </p>
+                <p>
+                  4) How personal recordkeeping helps older adults build and maintain social relationships with family members, peers, and other sources of social support within their local community;
+                </p>
+                <p>
+                  5) How personal recordkeeping by older adults contributes to society through records as collective memory and transmission of knowledge over time.
+                </p>
+                <p>
+                  Effective personal recordkeeping allows older adults to retain autonomy and decision-making capacities, and live socially connected lives. Through our findings, we will be able to develop novel approaches to assessing the functional abilities of older adults through their recordkeeping behaviours.
                 </p>
               </div>
             </div>
@@ -426,38 +421,14 @@
         </div>
       </div>
 
-      <!-- Past & Recent Projects -->
+      <!-- Completed Projects -->
       <div>
         <h2 class="font-serif text-2xl font-semibold text-ink mb-6 flex items-center gap-3">
-          <span>Past &amp; Recent Projects</span>
+          <span>Completed Projects</span>
           <span class="h-px bg-borderSubtle flex-grow"></span>
         </h2>
 
         <div class="space-y-6">
-          <article class="p-6 rounded-lg bg-white/70 border border-borderSubtle">
-            <div class="flex items-start gap-4 sm:gap-5">
-              <!-- Representative Icon: Dementia Data Reciprocity Project -->
-              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-100 border border-slate-200/80 text-teal flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
-                </svg>
-              </div>
-              <div class="flex-grow min-w-0">
-                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                  <h3 class="font-serif text-lg font-semibold text-ink">
-                    Dementia Data Reciprocity Project (DDRP)
-                  </h3>
-                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-muted shrink-0">
-                    2024–2025
-                  </span>
-                </div>
-                <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
-                  Completed as a NeuroInsight Marie Skłodowska-Curie Actions (MSCA) Postdoctoral Research Fellow at UCD's Insight SFI Research Centre for Data Analytics. Explored 'digital housekeeping' among informal dementia caregivers, the ethics of in-home digital surveillance, and making Irish public libraries more age-friendly for patrons living with dementia.
-                </p>
-              </div>
-            </div>
-          </article>
-
           <article class="p-6 rounded-lg bg-white/70 border border-borderSubtle">
             <div class="flex items-start gap-4 sm:gap-5">
               <!-- Representative Icon: Personal Financial Information Management -->
@@ -466,17 +437,12 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
                 </svg>
               </div>
-              <div class="flex-grow min-w-0">
-                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                  <h3 class="font-serif text-lg font-semibold text-ink">
-                    Personal Financial Information Management of Young Adults (Doctoral Research)
-                  </h3>
-                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-muted shrink-0">
-                    McGill University • SSHRC Funded
-                  </span>
-                </div>
+              <div class="flex-grow min-w-0 space-y-3">
+                <h3 class="font-serif text-lg font-semibold text-ink">
+                  Exploring Personal Financial Information Management Among Young Adults
+                </h3>
                 <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
-                  Explored financial literacy, recordkeeping, and benign neglect of digital financial records among young adults aged 18–25.
+                  Personal financial records receive limited attention from researchers working in the areas of Personal Information Management, Personal Archiving, and Human-Computer Interaction. Competing definitions and conceptual models of Personal Information do not adequately account for knowledge-production during interactions with personal financial records. This research addresses these gaps by exploring the collections of personal financial data and records of 23 young adults between the ages of 18 to 25 in Montréal and Toronto, Canada. Using guided tours in the homes of participants, research data was collected in the form of audio recordings and photographic examples of financial data, information, knowledge, and wisdom from the context of personal finance. Using Reflexive Thematic Analysis, research data was analysed deductively using the Wisdom Hierarchy and inductively from a social constructivist perspective. Findings show, young adults interact with personal financial data as the content of self-authored personal financial documents such as spreadsheets and spending logs, directed-to financial records such as receipts and statements, and financial service provider websites and apps. Young adults generated personal financial information through the curation of personal financial data in support of financial sense-making and narrative construction. Young adults generated personal financial knowledge through direct practical experience managing personal financial records and identified other humans as sources of financial knowledge that could be shared through financial socialisation. Young adults used personal financial wisdom to manage their personal finances intuitively, control collection volume, and reduce their reliance on financial records to track changes in their financial situation. Some young adults relied on financial service provider information systems to preserve and provide long-term access to large portions of their collections of personal financial records. Emerging adulthood was a critical period for the development of financial records management skills and processes. Learning to create, manage, and use personal financial records is embedded in the social practice of coming of age. Young adults used their collections of personal financial records to reflect on their level of financial responsibility and shape future financial action as they worked towards greater levels of financial independence. Results of this research point to the need for a unified conceptual model of personal information management that incorporates both the knowledge-production and knowledge-transfer perspectives from Information Studies and accounts for both the curation and consumption of personal data as routine human-information interactions with personal records.This project was funded by the Social Science and Humanities Research Council of Canada (SSHRC).
                 </p>
               </div>
             </div>
@@ -484,23 +450,56 @@
 
           <article class="p-6 rounded-lg bg-white/70 border border-borderSubtle">
             <div class="flex items-start gap-4 sm:gap-5">
-              <!-- Representative Icon: Hospice Communication & Accessible Computing -->
+              <!-- Representative Icon: Crowdsourcing Health Information -->
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-100 border border-slate-200/80 text-teal flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                </svg>
+              </div>
+              <div class="flex-grow min-w-0 space-y-3">
+                <h3 class="font-serif text-lg font-semibold text-ink">
+                  Crowdsourcing health information: An ethnographic exploration of public and private health information on patientslikeme.com
+                </h3>
+                <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                  This is a study of the ways in which individual and community biosocial identities are produced and negotiated by members of PatientsLikeMe.com's Mood Disorder Community. In particular, I explore how the cultivation of presence and persona on a social networking site mediates the formation of identity, community, and patienthood. Over the course of five months, I engaged in participant-observations on the site and collected forum threads, blog posts, and policy documents. I argue that practices of reflexivity are built into the website's interface - particularly within profiles integrated with personal electronic health records (PEHRs). Members participate on the site to obtain informal social support and information in the form of personal experience. Members restrict their participation to protect their privacy and resist commodification of personal health information. User generated content on the site is intricately linked to practices of remembering and hope.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-lg bg-white/70 border border-borderSubtle">
+            <div class="flex items-start gap-4 sm:gap-5">
+              <!-- Representative Icon: Supporting Coordination and Communication During Hospice Care -->
               <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-100 border border-slate-200/80 text-teal flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
                 </svg>
               </div>
-              <div class="flex-grow min-w-0">
-                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                  <h3 class="font-serif text-lg font-semibold text-ink">
-                    Hospice Communication &amp; Accessible Computing
-                  </h3>
-                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-muted shrink-0">
-                    McGill ACT Research Group
-                  </span>
-                </div>
+              <div class="flex-grow min-w-0 space-y-3">
+                <h3 class="font-serif text-lg font-semibold text-ink">
+                  Supporting Coordination and Communication During Hospice Care
+                </h3>
                 <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
-                  Investigated communication technologies in hospice care and digital pen-and-paper systems with the McGill Accessible Computing Technologies (ACT) Research Group.
+                  Staying connected is a primary concern of hospice and palliative care patients and their families, but managing and coordinating interaction to best meet the varying needs and capabilities of patients is challenging. This project explores this space, with the long-term goal of addressing both patient and family needs and designing information technologies that enhance telepresence and communication between families and friends at the end of life. In this project, I was responsible for participant recruitment, data collection, and qualitative analysis of the data set.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-lg bg-white/70 border border-borderSubtle">
+            <div class="flex items-start gap-4 sm:gap-5">
+              <!-- Representative Icon: Digital Paper-Based Communication Systems -->
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-100 border border-slate-200/80 text-teal flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                </svg>
+              </div>
+              <div class="flex-grow min-w-0 space-y-3">
+                <h3 class="font-serif text-lg font-semibold text-ink">
+                  Digital Paper-Based Communication Systems
+                </h3>
+                <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                  This project explores the use of digital pens and paper as a platform for blending the aesthetics of handwritten letters with the convenience of e-mail. In this project, I was responsible for data collection and qualitative analysis of the data set.
                 </p>
               </div>
             </div>
@@ -761,8 +760,8 @@
         <p class="text-xs text-muted mt-0.5">Google Scholar: <a href="https://scholar.google.com/citations?user=RuW9BhoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">https://scholar.google.com/citations?user=RuW9BhoAAAAJ&hl=en</a></p>
       </div>
 
-      <!-- Screen Header with Print / Save PDF Button -->
-      <div class="no-print border-b border-borderSubtle pb-8 mb-10 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <!-- Screen Header -->
+      <div class="no-print border-b border-borderSubtle pb-8 mb-10">
         <div>
           <h1 id="cv-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
             Curriculum Vitae
@@ -785,6 +784,7 @@
             <a href="https://scholar.google.com/citations?user=RuW9BhoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-teal underline decoration-slate-300 underline-offset-4 transition-colors">Google Scholar Profile</a>
           </p>
         </div>
+      </div>
 
       <div class="space-y-10 text-sm sm:text-base text-ink/90 leading-relaxed">
         <!-- Research Interests -->
