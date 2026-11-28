@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Robert Douglas Ferguson | University College Dublin</title>
+  
+  <!-- Google Fonts: Lora (Serif) & Inter (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1E293B',
+            muted: '#475569',
+            teal: {
+              DEFAULT: '#0F5257',
+              light: '#E6F0F0',
+              dark: '#0A3B3F'
+            },
+            borderSubtle: '#E2E8F0'
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth scrolling and base typography */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF9F6;
+      color: #1E293B;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* View Transitions */
+    .view-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .view-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navigation underline animation */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #0F5257;
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Executive Print Styles for CV */
+    @media print {
+      @page {
+        margin: 1.5cm 1.8cm;
+        size: A4;
+      }
+
+      html, body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.45 !important;
+      }
+
+      header, footer, .no-print, #view-home, #view-research, #view-publications {
+        display: none !important;
+      }
+
+      #view-cv {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .print-header {
+        display: block !important;
+        border-bottom: 1.5pt solid #0F5257;
+        padding-bottom: 10pt;
+        margin-bottom: 14pt;
+      }
+
+      .cv-block {
+        break-inside: avoid;
+        margin-bottom: 14pt !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+
+      h2 {
+        font-size: 13pt !important;
+        color: #0F5257 !important;
+        border-bottom: 0.75pt solid #CBD5E1;
+        padding-bottom: 3pt;
+        margin-bottom: 8pt !important;
+        margin-top: 12pt !important;
+      }
+
+      a {
+        text-decoration: none !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-paper text-ink selection:bg-teal-light selection:text-teal">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-borderSubtle transition-colors">
+    <div class="max-w-4xl mx-auto px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-4">
+      <div>
+        <a href="#home" data-route="home" class="route-trigger group block focus:outline-none">
+          <span class="block font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink group-hover:text-teal transition-colors leading-tight">
+            Robert Douglas Ferguson
+          </span>
+          <span class="block text-xs sm:text-sm text-muted font-normal mt-1">
+            Assistant Professor in Information and Communication Studies
+          </span>
+          <span class="block text-xs sm:text-sm text-muted font-normal mt-0.5">
+            University College Dublin
+          </span>
+        </a>
+      </div>
+      <nav aria-label="Primary Navigation" class="flex flex-wrap items-center sm:justify-end gap-x-6 sm:gap-x-8 gap-y-2 text-sm sm:text-base font-medium shrink-0">
+        <a href="#home" data-route="home" class="nav-link route-trigger active text-teal transition-colors py-1">
+          Home
+        </a>
+        <a href="#research" data-route="research" class="nav-link route-trigger text-muted hover:text-ink transition-colors py-1">
+          Research
+        </a>
+        <a href="#publications" data-route="publications" class="nav-link route-trigger text-muted hover:text-ink transition-colors py-1">
+          Publications
+        </a>
+        <a href="#cv" data-route="cv" class="nav-link route-trigger text-muted hover:text-ink transition-colors py-1">
+          CV
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main SPA Viewport -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-6 sm:px-8 py-10 sm:py-14">
+
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section id="view-home" class="view-section active visible" aria-labelledby="home-heading">
+      <div class="space-y-10">
+        <!-- Hero Profile Card -->
+        <div class="flex flex-col sm:flex-row items-start gap-7 sm:gap-9 pb-9 border-b border-borderSubtle">
+          <!-- Portrait Frame -->
+          <div class="w-40 sm:w-48 aspect-[4/5] rounded-xl overflow-hidden bg-teal-light border border-borderSubtle shadow-sm shrink-0">
+            <img
+              src="2511_Ferguson_R_025a.jpg"
+              alt="Robert Douglas Ferguson"
+              onerror="this.onerror=null;this.src='https://placehold.co/400x500/0F5257/FFFFFF?text=Robert+Douglas+Ferguson';"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+
+          <!-- Academic Title, Affiliation, Contact & Flags -->
+          <div class="space-y-3.5 text-sm sm:text-base text-ink/90">
+            <div>
+              <h1 id="home-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
+                Dr. Robert Douglas Ferguson
+              </h1>
+              <p class="text-base sm:text-lg text-teal font-medium mt-1">
+                Assistant Professor in Information and Communication Studies
+              </p>
+              <p class="text-sm sm:text-base text-muted">
+                School of Information and Communication Studies, University College Dublin
+              </p>
+            </div>
+
+            <!-- Office & Contact Details -->
+            <div class="space-y-1.5 text-sm text-muted pt-1">
+              <p class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                <span>H107 John Henry Newman Building, University College Dublin, Belfield, Dublin 4, Ireland</span>
+              </p>
+              <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="inline-flex items-center gap-2">
+                  <svg class="w-4 h-4 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                  </svg>
+                  <span>robert.ferguson[at]ucd.ie</span>
+                </span>
+                <span class="text-slate-300">•</span>
+                <a href="tel:+35317168386" class="inline-flex items-center gap-1.5 hover:text-teal transition-colors">
+                  <svg class="w-4 h-4 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                  <span>+353 1 716 8386</span>
+                </a>
+              </p>
+            </div>
+
+            <!-- Academic Profiles & Identifiers -->
+            <div class="flex flex-wrap items-center gap-y-2 gap-x-3.5 pt-1 text-sm text-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                </svg>
+                <a href="https://people.ucd.ie/Robert.Ferguson" target="_blank" rel="noopener noreferrer" class="hover:text-teal underline decoration-slate-300 underline-offset-4 transition-colors">
+                  UCD Profile
+                </a>
+              </span>
+
+              <span class="text-slate-300">•</span>
+
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
+                </svg>
+                <a href="https://orcid.org/0009-0000-0962-0714" target="_blank" rel="noopener noreferrer" class="hover:text-teal underline decoration-slate-300 underline-offset-4 transition-colors">
+                  ORCID: 0009-0000-0962-0714
+                </a>
+              </span>
+
+              <span class="text-slate-300">•</span>
+
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+                </svg>
+                <a href="https://scholar.google.com/citations?user=RuW9BhoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-teal underline decoration-slate-300 underline-offset-4 transition-colors">
+                  Google Scholar
+                </a>
+              </span>
+            </div>
+
+            <!-- Pride, Canada, Quebec, and Ireland Flags -->
+            <div class="flex items-center gap-2.5 text-base pt-0.5" aria-label="Flags">
+              <span title="Pride Flag" role="img" aria-label="Pride Flag">🏳️‍🌈</span>
+              <span title="Canada" role="img" aria-label="Canada Flag">🇨🇦</span>
+              <span title="Québec" role="img" aria-label="Québec Flag" class="inline-flex items-center">
+                <svg class="w-[1.2em] h-[1.05em] inline-block" viewBox="0 0 36 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <clipPath id="qc-flag-wave">
+                      <path d="M2 5.5C9.5 2.5 16.5 8.5 24 5.5C28.5 3.7 32 4.3 34 5.2V24.5C32 23.6 28.5 23 24 24.8C16.5 27.8 9.5 21.8 2 24.8V5.5Z" />
+                    </clipPath>
+                    <linearGradient id="qc-wave-shade" x1="2" y1="0" x2="34" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#000000" stop-opacity="0.06" />
+                      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.12" />
+                      <stop offset="65%" stop-color="#000000" stop-opacity="0.12" />
+                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Flag Body with Waving Clip -->
+                  <g clip-path="url(#qc-flag-wave)">
+                    <!-- Royal Blue Field -->
+                    <rect x="0" y="0" width="36" height="30" fill="#003DA5" />
+                    <!-- Waving White Cross -->
+                    <path d="M0 15C8.5 12 16.5 18 24 15C28.5 13.2 32 13.8 36 14.8" stroke="#FFFFFF" stroke-width="4.4" />
+                    <path d="M18 0V30" stroke="#FFFFFF" stroke-width="4.4" />
+                    <!-- Four White Fleurs-de-lis -->
+                    <g fill="#FFFFFF">
+                      <!-- Top-Left Fleur-de-lis -->
+                      <g transform="translate(10, 9.2) scale(0.42)">
+                        <path d="M0 -8C-1.8 -5 -2.2 -1.8 -0.9 1.2H0.9C2.2 -1.8 1.8 -5 0 -8ZM-1.2 1.2C-3.6 -1.5 -6.8 -1.2 -6.5 1.5C-6.3 3.2 -4.2 3.4 -2.6 2.3L-1.2 1.2ZM1.2 1.2C3.6 -1.5 6.8 -1.2 6.5 1.5C6.3 3.2 4.2 3.4 2.6 2.3L1.2 1.2ZM-4.5 2.4H4.5V3.9H-4.5V2.4ZM-0.9 3.9H0.9L2.2 7.2L0 6L-2.2 7.2L-0.9 3.9Z" />
+                      </g>
+                      <!-- Top-Right Fleur-de-lis -->
+                      <g transform="translate(26, 9.8) scale(0.42)">
+                        <path d="M0 -8C-1.8 -5 -2.2 -1.8 -0.9 1.2H0.9C2.2 -1.8 1.8 -5 0 -8ZM-1.2 1.2C-3.6 -1.5 -6.8 -1.2 -6.5 1.5C-6.3 3.2 -4.2 3.4 -2.6 2.3L-1.2 1.2ZM1.2 1.2C3.6 -1.5 6.8 -1.2 6.5 1.5C6.3 3.2 4.2 3.4 2.6 2.3L1.2 1.2ZM-4.5 2.4H4.5V3.9H-4.5V2.4ZM-0.9 3.9H0.9L2.2 7.2L0 6L-2.2 7.2L-0.9 3.9Z" />
+                      </g>
+                      <!-- Bottom-Left Fleur-de-lis -->
+                      <g transform="translate(10, 19.6) scale(0.42)">
+                        <path d="M0 -8C-1.8 -5 -2.2 -1.8 -0.9 1.2H0.9C2.2 -1.8 1.8 -5 0 -8ZM-1.2 1.2C-3.6 -1.5 -6.8 -1.2 -6.5 1.5C-6.3 3.2 -4.2 3.4 -2.6 2.3L-1.2 1.2ZM1.2 1.2C3.6 -1.5 6.8 -1.2 6.5 1.5C6.3 3.2 4.2 3.4 2.6 2.3L1.2 1.2ZM-4.5 2.4H4.5V3.9H-4.5V2.4ZM-0.9 3.9H0.9L2.2 7.2L0 6L-2.2 7.2L-0.9 3.9Z" />
+                      </g>
+                      <!-- Bottom-Right Fleur-de-lis -->
+                      <g transform="translate(26, 20.2) scale(0.42)">
+                        <path d="M0 -8C-1.8 -5 -2.2 -1.8 -0.9 1.2H0.9C2.2 -1.8 1.8 -5 0 -8ZM-1.2 1.2C-3.6 -1.5 -6.8 -1.2 -6.5 1.5C-6.3 3.2 -4.2 3.4 -2.6 2.3L-1.2 1.2ZM1.2 1.2C3.6 -1.5 6.8 -1.2 6.5 1.5C6.3 3.2 4.2 3.4 2.6 2.3L1.2 1.2ZM-4.5 2.4H4.5V3.9H-4.5V2.4ZM-0.9 3.9H0.9L2.2 7.2L0 6L-2.2 7.2L-0.9 3.9Z" />
+                      </g>
+                    </g>
+                    <!-- Subtle Emoji Wave Shading -->
+                    <rect x="0" y="0" width="36" height="30" fill="url(#qc-wave-shade)" />
+                  </g>
+                  <!-- Crisp Emoji-Style Border -->
+                  <path d="M2 5.5C9.5 2.5 16.5 8.5 24 5.5C28.5 3.7 32 4.3 34 5.2V24.5C32 23.6 28.5 23 24 24.8C16.5 27.8 9.5 21.8 2 24.8V5.5Z" stroke="#002366" stroke-width="1.2" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span title="Ireland" role="img" aria-label="Ireland Flag">🇮🇪</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Biography Section -->
+        <div class="space-y-5 text-base sm:text-[1.0625rem] leading-relaxed text-ink/90">
+          <p>
+            I am Assistant Professor in <a href="https://www.ucd.ie/ics/" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">Information and Communication Studies</a> at <a href="https://www.ucd.ie/" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">University College Dublin</a>. My research explores how people create, maintain, and use personal data and information. I have a particular interest in the management and preservation of health and financial data and records in domestic contexts. My mission is to make people more aware and effective curators of their personal records. My research also seeks to reduce burdens associated with information management by non-professional curators in caregiving and care-receiving roles. I'm increasingly involved in innovation of healthcare libraries in Ireland to better support the information needs of healthcare providers.
+          </p>
+
+          <p>
+            I received my doctorate in information studies from <a href="https://www.mcgill.ca/sis/" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">McGill University</a> in Montréal, Canada, where I was part of the <a href="https://act-lab.github.io" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">Accessible Computing Technologies (ACT) Research Group</a> supervised by <a href="https://www.mcgill.ca/sis/karyn-moffatt" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">Dr. Karyn Moffatt</a>. My <a href="https://www.sshrc-crsh.gc.ca/home-accueil-eng.aspx" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">Social Science and Humanities Research Council of Canada (SSHRC)</a> funded doctoral project examined the development of personal financial information management literacy among young adults as part of the coming-of-age process. As a member of the ACT research group, I conducted award-winning research on information and technology use in long-term care settings to provide end-of-life comfort and care.
+          </p>
+
+          <p>
+            I am a former <a href="http://neuroinsight.eu/" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">NeuroInsight Marie-Skłodowska Curie Actions</a> (MSCA) postdoctoral research fellow at the <a href="https://www.insight-centre.org/" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">Insight SFI Research Centre for Data Analytics</a> at <a href="https://www.ucd.ie/" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">University College Dublin</a>. My postdoctoral project explored information and technology management by people with dementia and caregivers, grappling with ethical challenges associated with digital surveillance and secondary analysis of personal health data.
+          </p>
+
+          <p>
+            I have a master's and bachelor's of arts in social anthropology from <a href="https://www.yorku.ca/laps/anth/" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">York University</a> in Toronto, Canada. My award-winning master's fieldwork, supervised by <a href="https://profiles.laps.yorku.ca/profiles/nadelson/" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">Dr. Naomi Adelson</a>, investigated user attitudes towards ownership and ethical uses of online personal health data. As a social anthropologist by training, I am interested in how humans relate to data about themselves and the political economy of data and information.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. RESEARCH VIEW ==================== -->
+    <section id="view-research" class="view-section" aria-labelledby="research-heading">
+      <!-- Header & Overview -->
+      <div class="border-b border-borderSubtle pb-8 mb-10">
+        <h1 id="research-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+          Research
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-muted leading-relaxed max-w-3xl">
+          personal information management, personal archiving, records management, human-data interactions, human-computer interactions, information behaviour, information work, information literacy, information practices, information ethics
+        </p>
+      </div>
+
+      <!-- Current Projects -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-ink mb-6 flex items-center gap-3">
+          <span>Current Projects</span>
+          <span class="h-px bg-borderSubtle flex-grow"></span>
+        </h2>
+
+        <div class="space-y-6">
+          <article class="p-6 sm:p-7 rounded-lg bg-white border border-borderSubtle shadow-sm">
+            <div class="flex items-start gap-4 sm:gap-5">
+              <!-- Representative Icon: Healthcare Libraries & Knowledge Services -->
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-teal-light/80 border border-teal/15 text-teal flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9.5v3m-1.5-1.5h3" />
+                </svg>
+              </div>
+              <div class="flex-grow min-w-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                  <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink">
+                    Towards 2035: The Future of Healthcare Libraries and Knowledge Services in Ireland
+                  </h3>
+                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-teal-light text-teal shrink-0">
+                    2026–Present
+                  </span>
+                </div>
+                <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                  Independent white paper commissioned by the HSE Library Service to build a strategic roadmap for Ireland's health and social care libraries.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-6 sm:p-7 rounded-lg bg-white border border-borderSubtle shadow-sm">
+            <div class="flex items-start gap-4 sm:gap-5">
+              <!-- Representative Icon: Personal Recordkeeping While Ageing -->
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-teal-light/80 border border-teal/15 text-teal flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                </svg>
+              </div>
+              <div class="flex-grow min-w-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                  <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink">
+                    Personal Recordkeeping While Ageing
+                  </h3>
+                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-teal-light text-teal shrink-0">
+                    2026–Present
+                  </span>
+                </div>
+                <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                  Investigating how personal recordkeeping supports older adults' autonomy, functional abilities, decision-making, and social connections to help them age in place.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Past & Recent Projects -->
+      <div>
+        <h2 class="font-serif text-2xl font-semibold text-ink mb-6 flex items-center gap-3">
+          <span>Past &amp; Recent Projects</span>
+          <span class="h-px bg-borderSubtle flex-grow"></span>
+        </h2>
+
+        <div class="space-y-6">
+          <article class="p-6 rounded-lg bg-white/70 border border-borderSubtle">
+            <div class="flex items-start gap-4 sm:gap-5">
+              <!-- Representative Icon: Dementia Data Reciprocity Project -->
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-100 border border-slate-200/80 text-teal flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                </svg>
+              </div>
+              <div class="flex-grow min-w-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink">
+                    Dementia Data Reciprocity Project (DDRP)
+                  </h3>
+                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-muted shrink-0">
+                    2024–2025
+                  </span>
+                </div>
+                <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                  Completed as a NeuroInsight Marie Skłodowska-Curie Actions (MSCA) Postdoctoral Research Fellow at UCD's Insight SFI Research Centre for Data Analytics. Explored 'digital housekeeping' among informal dementia caregivers, the ethics of in-home digital surveillance, and making Irish public libraries more age-friendly for patrons living with dementia.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-lg bg-white/70 border border-borderSubtle">
+            <div class="flex items-start gap-4 sm:gap-5">
+              <!-- Representative Icon: Personal Financial Information Management -->
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-100 border border-slate-200/80 text-teal flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
+                </svg>
+              </div>
+              <div class="flex-grow min-w-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink">
+                    Personal Financial Information Management of Young Adults (Doctoral Research)
+                  </h3>
+                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-muted shrink-0">
+                    McGill University • SSHRC Funded
+                  </span>
+                </div>
+                <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                  Explored financial literacy, recordkeeping, and benign neglect of digital financial records among young adults aged 18–25.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-lg bg-white/70 border border-borderSubtle">
+            <div class="flex items-start gap-4 sm:gap-5">
+              <!-- Representative Icon: Hospice Communication & Accessible Computing -->
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-100 border border-slate-200/80 text-teal flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </div>
+              <div class="flex-grow min-w-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink">
+                    Hospice Communication &amp; Accessible Computing
+                  </h3>
+                  <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-muted shrink-0">
+                    McGill ACT Research Group
+                  </span>
+                </div>
+                <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                  Investigated communication technologies in hospice care and digital pen-and-paper systems with the McGill Accessible Computing Technologies (ACT) Research Group.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PUBLICATIONS VIEW ==================== -->
+    <section id="view-publications" class="view-section" aria-labelledby="publications-heading">
+      <!-- Header & Overview -->
+      <div class="border-b border-borderSubtle pb-8 mb-8">
+        <h1 id="publications-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+          Publications
+        </h1>
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+          <a href="https://orcid.org/0009-0000-0962-0714" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-teal underline decoration-slate-300 underline-offset-4 transition-colors">
+            <span>ORCID: 0009-0000-0962-0714</span>
+          </a>
+          <span class="text-slate-300">•</span>
+          <a href="https://scholar.google.com/citations?user=RuW9BhoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-teal underline decoration-slate-300 underline-offset-4 transition-colors">
+            <span>Google Scholar</span>
+          </a>
+        </div>
+
+        <!-- Search & Category Filter Controls -->
+        <div class="mt-6 flex flex-col gap-4">
+          <div class="relative max-w-md">
+            <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              type="search"
+              id="pub-search-input"
+              placeholder="Filter publications by keyword, venue, or year..."
+              aria-label="Filter publications"
+              class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-borderSubtle rounded-lg text-ink placeholder:text-muted/70 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter publications by category">
+            <button type="button" data-pub-filter="all" class="pub-filter-btn active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-teal text-white transition-colors cursor-pointer">
+              All Publications
+            </button>
+            <button type="button" data-pub-filter="journal" class="pub-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-muted border border-borderSubtle hover:border-teal hover:text-teal transition-colors cursor-pointer">
+              Journal Articles
+            </button>
+            <button type="button" data-pub-filter="chapter" class="pub-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-muted border border-borderSubtle hover:border-teal hover:text-teal transition-colors cursor-pointer">
+              Book Chapters
+            </button>
+            <button type="button" data-pub-filter="conference" class="pub-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-muted border border-borderSubtle hover:border-teal hover:text-teal transition-colors cursor-pointer">
+              Conference &amp; Workshop Papers
+            </button>
+            <button type="button" data-pub-filter="thesis" class="pub-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-muted border border-borderSubtle hover:border-teal hover:text-teal transition-colors cursor-pointer">
+              Theses
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="pub-empty-state" class="hidden py-12 text-center bg-white/60 rounded-lg border border-borderSubtle mb-8">
+        <p class="font-serif text-lg text-ink">No publications match your current filter.</p>
+        <p class="text-sm text-muted mt-1">Try clearing the search box or selecting a different publication category.</p>
+        <button type="button" onclick="resetPubFilters()" class="mt-4 px-4 py-2 rounded-lg bg-teal text-white text-sm font-medium hover:bg-teal-dark transition-colors cursor-pointer">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Publication Categories (15 Verbatim Entries from Publications.rtf) -->
+      <div class="space-y-12" id="publications-container">
+        <!-- Journal Articles -->
+        <div class="pub-group" data-category="journal">
+          <h2 class="font-serif text-2xl font-semibold text-ink mb-6 flex items-center gap-3">
+            <span>Journal Articles</span>
+            <span class="h-px bg-borderSubtle flex-grow"></span>
+          </h2>
+
+          <ul class="space-y-5 text-sm sm:text-base text-ink/90 leading-relaxed">
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="journal">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Journal Article</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2026</span>
+              </div>
+              <p>Cushing, A.L., Ferguson, R.D. (2026). Identifying the contours of personal archiving research: a scoping review. Journal of Documentation. 82(7), 499–525.</p>
+              <p class="mt-2 text-xs text-muted">DOI: <a href="https://doi.org/10.1108/JD-05-2026-0280" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">https://doi.org/10.1108/JD-05-2026-0280</a></p>
+            </li>
+
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="journal">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Journal Article</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2025</span>
+              </div>
+              <p>Ferguson, R. D.,  Willson, R. (B.), &amp;  Moffatt, K. (2025).  “Am I being responsible?”: Navigating coming-of-age transitions through personal financial information management. Journal of the Association for Information Science and Technology,  1–18.</p>
+              <p class="mt-2 text-xs text-muted">DOI: <a href="https://doi.org/10.1002/asi.24990" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">https://doi.org/10.1002/asi.24990</a></p>
+            </li>
+
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="journal">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Journal Article</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2017</span>
+              </div>
+              <p>Ferguson, R. D., Crist, E., Moffatt, K. (2017). A Framework for Negotiating Ethics in Sensitive Settings: Hospice as a Case Study, Interacting with Computers, Volume 29, Issue 1, 1 January 2017, Pages 10–26,</p>
+              <p class="mt-2 text-xs text-muted">DOI: <a href="https://doi.org/10.1093/iwc/iww002" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">https://doi.org/10.1093/iwc/iww002</a></p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Book Chapters -->
+        <div class="pub-group" data-category="chapter">
+          <h2 class="font-serif text-2xl font-semibold text-ink mb-6 flex items-center gap-3">
+            <span>Book Chapters</span>
+            <span class="h-px bg-borderSubtle flex-grow"></span>
+          </h2>
+
+          <ul class="space-y-5 text-sm sm:text-base text-ink/90 leading-relaxed">
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="chapter">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Book Chapter</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2017</span>
+              </div>
+              <p>Ferguson, R. D. (2017). Negotiating Consent, Compensation, and Privacy in Internet Research: PatientsLikeMe.com as a Case Study. In K. Kinder-Kurlanda, K. &amp; M. Zimmer (Eds.), Internet Research Ethics for the Social Age: New Challenges, Cases, and Contexts. Switzerland: Peter Lang.</p>
+              <p class="mt-2 text-xs text-muted">DOI: <a href="https://doi.org/10.3726/b11077" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-accent hover:decoration-accent">https://doi.org/10.3726/b11077</a></p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Conference & Workshop Papers -->
+        <div class="pub-group" data-category="conference">
+          <h2 class="font-serif text-2xl font-semibold text-ink mb-6 flex items-center gap-3">
+            <span>Conference &amp; Workshop Papers</span>
+            <span class="h-px bg-borderSubtle flex-grow"></span>
+          </h2>
+
+          <ul class="space-y-5 text-sm sm:text-base text-ink/90 leading-relaxed">
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="conference">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Conference Paper</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2023</span>
+              </div>
+              <p>Cushing, A. L., Ferguson, R. D., Rayes, V. (2023). Conversations on the Invisibility of PIM, Approaching Themes, and New Avenues of Research. 86th Annual Meeting of the American Society for Information, Science &amp; Technology (ASIS&amp;T 2023).</p>
+              <p class="mt-2 text-xs text-muted">DOI: <a href="https://doi.org/10.1002/pra2.814" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">https://doi.org/10.1002/pra2.814</a></p>
+            </li>
+
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="conference">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Workshop Paper</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2022</span>
+              </div>
+              <p>Ferguson, R. D. (2022). Personal Financial Records Management for Successful Aging and the Provision of Care. Position paper presented at Personal Information Management Workshop 2022, Annual Meeting of the Association of Information Science and Technology (ASIS&amp;T 2022), Oct 29, 2022, Pittsburgh, PA.</p>
+              <p class="mt-2 text-xs text-muted">PDF: <a href="http://pimworkshop.org/2022/docs/Ferguson_PS.pdf" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-accent hover:decoration-accent">http://pimworkshop.org/2022/docs/Ferguson_PS.pdf</a></p>
+            </li>
+
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="conference">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Workshop Paper</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2017</span>
+              </div>
+              <p>Ferguson, R. D., Yong, X., Pontual Falcão, T., and Moffatt, K. (2017). "I Crack My Brain": the Gap Between Older Adults' Efforts and Participatory Design Demands. Position paper presented at Problems in Practice: Understanding Design Research by Critiquing Cases Workshop, ACM Conference on Computer Human Interactions (CHI 2017), May 7, 2017, Denver, CO.</p>
+              <p class="mt-2 text-xs text-muted">McGill eScholarship: <a href="https://escholarship.mcgill.ca/concern/papers/bv73c609t?locale=en" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-accent hover:decoration-accent">https://escholarship.mcgill.ca/concern/papers/bv73c609t?locale=en</a></p>
+            </li>
+
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="conference">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Workshop Paper</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2016</span>
+              </div>
+              <p>Ferguson, R. D. (2016). Ethics and the Long-Term Management of Personal Information. Position paper presented at the Personal Information Management (PIM) Workshop at Association of Computing Machinery's (ACM) Conference on Computer-Human Interactions (CHI) 2016. May 7, 2016, San Jose, CA.</p>
+              <p class="mt-2 text-xs text-muted">McGill eScholarship: <a href="https://escholarship.mcgill.ca/concern/papers/5x21tm98m?locale=en" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-accent hover:decoration-accent">https://escholarship.mcgill.ca/concern/papers/5x21tm98m?locale=en</a></p>
+            </li>
+
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="conference">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-teal">Conference Paper</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded bg-teal-light text-teal">Best Paper Award</span>
+                </div>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2014</span>
+              </div>
+              <p>Ferguson, R. D., Massimi, M. Crist, E., and Moffatt, K. (2014). Craving, Creating, and Constructing Comfort: Insights and Opportunities for Technology in Hospice [ACM CSCW Best Paper Award]. Proceedings of the 17th ACM Conference on Computer Supported Cooperative Work &amp; Social Computing (CSCW 2014), 1479–1490.</p>
+              <p class="mt-2 text-xs text-muted">DOI: <a href="https://doi.org/10.1145/2531602.2531631" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 transition-colors">https://doi.org/10.1145/2531602.2531631</a></p>
+            </li>
+
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="conference">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Workshop Paper</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2014</span>
+              </div>
+              <p>Ferguson, R. D. (2014). Getting Personal: Bereavement Interviewing and Intervening. Position paper presented at Co-creating &amp; Identity-Making in CSCW: Revisiting Ethics in Design Research Workshop, ACM Conference on Computer Supported Cooperative Work &amp; Social Computing (CSCW 2014), Feb 16, 2014, Baltimore, MD.</p>
+              <p class="mt-2 text-xs text-muted">McGill eScholarship: <a href="https://escholarship.mcgill.ca/concern/papers/r207tv54g?locale=en" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-accent hover:decoration-accent">https://escholarship.mcgill.ca/concern/papers/r207tv54g?locale=en</a></p>
+            </li>
+
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="conference">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Workshop Paper</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2013</span>
+              </div>
+              <p>Ferguson, R. D., Moffatt, K., and Massimi, M. (2013). Formal and informal messages: Early reflections on how context and content influence ICT use at the end-of-life. Position paper presented at Beyond Formality: Informal Communication in Health Practices Workshop, the ACM Conference on Computer Supported Cooperative Work &amp; Social Computing (CSCW 2013), Feb 24, 2013, San Antonio, TX.</p>
+              <p class="mt-2 text-xs text-muted">McGill eScholarship: <a href="https://escholarship.mcgill.ca/concern/papers/h989r863x?locale=en" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-accent hover:decoration-accent">https://escholarship.mcgill.ca/concern/papers/h989r863x?locale=en</a></p>
+            </li>
+
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="conference">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Workshop Paper</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2013</span>
+              </div>
+              <p>Ferguson, R. D. (2013). Using the Information Senses Framework to Think About Patient-Centered Biomedical Recordkeeping. Position paper presented at Beyond Formality: Informal Communication in Health Practices Workshop, ACM Conference on Computer Supported Cooperative Work &amp; Social Computing (CSCW 2013), Feb 24, 2013, San Antonio, TX.</p>
+              <p class="mt-2 text-xs text-muted">McGill eScholarship: <a href="https://escholarship.mcgill.ca/concern/papers/hd76s564f?locale=en" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-accent hover:decoration-accent">https://escholarship.mcgill.ca/concern/papers/hd76s564f?locale=en</a></p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Theses -->
+        <div class="pub-group" data-category="thesis">
+          <h2 class="font-serif text-2xl font-semibold text-ink mb-6 flex items-center gap-3">
+            <span>Theses</span>
+            <span class="h-px bg-borderSubtle flex-grow"></span>
+          </h2>
+
+          <ul class="space-y-5 text-sm sm:text-base text-ink/90 leading-relaxed">
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="thesis">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Doctoral Dissertation</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2023</span>
+              </div>
+              <p>Ferguson, R. D. (2023). Exploring the personal financial information management of young adults. McGill University: Unpublished Doctoral Dissertation.</p>
+              <p class="mt-2 text-xs text-muted">McGill eScholarship: <a href="https://escholarship.mcgill.ca/concern/theses/kw52jf25g" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 break-all transition-colors">https://escholarship.mcgill.ca/concern/theses/kw52jf25g</a></p>
+            </li>
+
+            <li class="pub-item p-5 rounded-lg bg-white border border-borderSubtle shadow-sm" data-category="thesis">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal">Masters Thesis</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-muted">2011</span>
+              </div>
+              <p>Ferguson, R. D. (2011). Crowdsourcing health information: An ethnographic exploration of public and private health information on patientslikeme.com. York University: Unpublished Masters Thesis.</p>
+              <p class="mt-2 text-xs text-muted">Theses Canada (PDF): <a href="https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR90081.PDF?oclc_number=910983998" target="_blank" rel="noopener noreferrer" class="text-teal hover:text-teal-dark underline decoration-teal/40 underline-offset-4 break-all transition-colors">https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR90081.PDF?oclc_number=910983998</a></p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CV VIEW ==================== -->
+    <section id="view-cv" class="view-section" aria-labelledby="cv-heading">
+      <!-- Print-Only Executive Header -->
+      <div class="print-header hidden">
+        <p class="text-xs font-semibold uppercase tracking-widest text-teal">Curriculum Vitae</p>
+        <p class="text-xs font-medium text-muted mt-0.5 mb-1">July 2026</p>
+        <h1 class="font-serif text-2xl font-bold text-ink">Robert Douglas Ferguson</h1>
+        <p class="text-sm text-ink mt-0.5">Assistant Professor of Information and Communication Studies</p>
+        <p class="text-sm text-ink">School of Information and Communication Studies</p>
+        <p class="text-sm text-ink">University College Dublin</p>
+        <p class="text-xs text-muted mt-1.5">robert.ferguson[at]ucd.ie</p>
+        <p class="text-xs text-muted mt-0.5"><a href="https://www.robertdouglasferguson.com" target="_blank" rel="noopener noreferrer">www.robertdouglasferguson.com</a></p>
+        <p class="text-xs text-muted mt-0.5">ORCID: <a href="https://orcid.org/0009-0000-0962-0714" target="_blank" rel="noopener noreferrer">0009-0000-0962-0714</a></p>
+        <p class="text-xs text-muted mt-0.5">UCD Profile: <a href="https://people.ucd.ie/Robert.Ferguson" target="_blank" rel="noopener noreferrer">https://people.ucd.ie/Robert.Ferguson</a></p>
+        <p class="text-xs text-muted mt-0.5">Google Scholar: <a href="https://scholar.google.com/citations?user=RuW9BhoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">https://scholar.google.com/citations?user=RuW9BhoAAAAJ&hl=en</a></p>
+      </div>
+
+      <!-- Screen Header with Print / Save PDF Button -->
+      <div class="no-print border-b border-borderSubtle pb-8 mb-10 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div>
+          <h1 id="cv-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+            Curriculum Vitae
+          </h1>
+          <p class="mt-1 text-sm font-medium text-muted">July 2026</p>
+          <p class="mt-4 font-serif text-xl sm:text-2xl font-semibold text-ink">Robert Douglas Ferguson</p>
+          <p class="mt-1.5 text-base text-ink/90">Assistant Professor of Information and Communication Studies</p>
+          <p class="text-sm text-muted">School of Information and Communication Studies</p>
+          <p class="text-sm text-muted">University College Dublin</p>
+          <p class="mt-3 text-sm text-ink/90">robert.ferguson[at]ucd.ie</p>
+          <p class="mt-1 text-sm text-muted">
+            <a href="https://www.robertdouglasferguson.com" target="_blank" rel="noopener noreferrer" class="hover:text-teal underline decoration-slate-300 underline-offset-4 transition-colors">www.robertdouglasferguson.com</a>
+          </p>
+          <p class="mt-1 text-sm text-muted">
+            ORCID: <a href="https://orcid.org/0009-0000-0962-0714" target="_blank" rel="noopener noreferrer" class="hover:text-teal underline decoration-slate-300 underline-offset-4 transition-colors">0009-0000-0962-0714</a>
+          </p>
+          <p class="mt-1 text-sm text-muted">
+            <a href="https://people.ucd.ie/Robert.Ferguson" target="_blank" rel="noopener noreferrer" class="hover:text-teal underline decoration-slate-300 underline-offset-4 transition-colors">UCD Profile</a>
+            <span class="mx-1.5 text-slate-300">•</span>
+            <a href="https://scholar.google.com/citations?user=RuW9BhoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-teal underline decoration-slate-300 underline-offset-4 transition-colors">Google Scholar Profile</a>
+          </p>
+        </div>
+
+        <button onclick="window.print()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-teal text-white font-medium text-sm hover:bg-teal-dark transition-colors shadow-sm self-start cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+          </svg>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+
+      <div class="space-y-10 text-sm sm:text-base text-ink/90 leading-relaxed">
+        <!-- Research Interests -->
+        <div class="cv-block">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4 pb-2 border-b border-borderSubtle">
+            Research Interests
+          </h2>
+          <p>
+            personal information management, personal archiving, records management, human-data interactions, human-computer interactions, information behaviour, information work, information literacy, information practices, information ethics
+          </p>
+        </div>
+
+        <!-- Education -->
+        <div class="cv-block">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4 pb-2 border-b border-borderSubtle">
+            Education
+          </h2>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Degrees</h3>
+          <div class="space-y-4 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2023</div>
+              <div>
+                <p class="font-semibold text-ink">Doctor of Philosophy</p>
+                <p>Information Studies, McGill University, Montréal, QC, Canada</p>
+                <p>Thesis Title: Exploring Personal Financial Information Management of Young Adults</p>
+                <p>Thesis Supervisors: Dr. Karyn Moffatt Ph.D., Dr. Rebekah Willson, Ph.D.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2012</div>
+              <div>
+                <p class="font-semibold text-ink">Master of Arts</p>
+                <p>Social Anthropology, York University, Toronto, ON, Canada</p>
+                <p>Thesis Title: Crowdsourcing health information: An ethnographic exploration of public and private health information on PatientsLikeMe.com</p>
+                <p>Thesis Supervisors: Dr. Naomi Adelson Ph.D., Dr. Natasha Myers Ph.D.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2009</div>
+              <div>
+                <p class="font-semibold text-ink">Bachelor of Arts with Honours (Cum Laude)</p>
+                <p>York University, Toronto, ON, Canada</p>
+                <p>Maj/Min Anthropology &amp; Psychology</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Professional Certificates</h3>
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2025</div>
+              <div>
+                <p class="font-semibold text-ink">UCD Professional Certificate in Creativity and Innovation for Teaching</p>
+                <p>Innovation Academy, University College Dublin, Belfield, Dublin, Ireland</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="cv-block">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4 pb-2 border-b border-borderSubtle">
+            Experience
+          </h2>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Research</h3>
+          <div class="space-y-4 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2026-Present</div>
+              <div>
+                <p class="font-semibold text-ink">Primary Investigator</p>
+                <p>School of Information and Communication Studies, University College Dublin, Belfield, Dublin, Ireland</p>
+                <p>Project Title: Personal recordkeeping while ageing project</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2024-2025</div>
+              <div>
+                <p class="font-semibold text-ink">NeuroInsight Marie Sklodoska-Curie Actions (MSCA) Postdoctoral Research Fellow</p>
+                <p>SFI Research Centre for Data Analytics, University College Dublin</p>
+                <p>Project Title: Dementia Data Reciprocity Project</p>
+                <p>Supervisor: Dr. Amber Cushing Ph.D.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2012-2023</div>
+              <div>
+                <p class="font-semibold text-ink">Research Assistant</p>
+                <p>Accessible Computing Technologies Research Group, McGill University, Montréal, QC</p>
+                <p>Project Title: Digital Paper-Based Communication Systems</p>
+                <p>Project Title: Supporting Social Interaction During Hospice</p>
+                <p>Primary Investigator: Dr. Karyn Moffatt Ph.D.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2011</div>
+              <div>
+                <p class="font-semibold text-ink">Graduate Assistant</p>
+                <p>Department of Anthropology, York University, Toronto, ON, Canada</p>
+                <p>Project Title: Search For Extraterrestrial Intelligence Social Research Database</p>
+                <p>Primary Investigator: Dr. Kathryn Denning Ph.D.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Teaching</h3>
+          <div class="space-y-4 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2027</div>
+              <div>
+                <p class="font-semibold text-ink">Module Coordinator (Graduate Program - Masters of Library and Information Studies)</p>
+                <p>School of Information and Communication Studies, University College Dublin, Dublin, Ireland</p>
+                <p class="mt-1">IS41310 MLIS Thesis (Summer)</p>
+                <p>IS41840 Health Info Users and Services (Spring)</p>
+                <p>IS40760 Research Data Management (Spring - Intensive)</p>
+                <p>IS41580 Prof Topics in LIS (Spring)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2027</div>
+              <div>
+                <p class="font-semibold text-ink">Module Coordinator (Graduate Program - Information Systems)</p>
+                <p>School of Information and Communication Studies, University College Dublin, Dublin, Ireland</p>
+                <p>IS40890 Project Management (Spring)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2026</div>
+              <div>
+                <p class="font-semibold text-ink">Module Coordinator (Graduate Program - Masters of Library and Information Studies)</p>
+                <p>School of Information and Communication Studies, University College Dublin, Dublin, Ireland</p>
+                <p>IS41310 MLIS Thesis</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2026</div>
+              <div>
+                <p class="font-semibold text-ink">Module Coordinator (Graduate Program - Information Systems)</p>
+                <p>School of Information and Communication Studies, University College Dublin, Dublin, Ireland</p>
+                <p>IS40890 Project Management</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2024</div>
+              <div>
+                <p class="font-semibold text-ink">Module Coordinator (Undergraduate Information Studies Program)</p>
+                <p>School of Information and Communication Studies, University College Dublin, Dublin, Ireland</p>
+                <p>IS30490: Personal Info Management (Fall 2024 - In Person)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2024</div>
+              <div>
+                <p class="font-semibold text-ink">Guest Lecturer (Graduate Program - Masters of Library and Information Studies)</p>
+                <p>School of Information and Communication Studies, University College Dublin, Dublin, Ireland</p>
+                <p>IS40630: Digital Curation: Core Concepts (Topic: Personal Digital Archiving - In Person)</p>
+                <p>IS40630: Digital Curation: Core Concepts (Topic: Web Archiving with Archive-It - In Person)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2012-2017</div>
+              <div>
+                <p class="font-semibold text-ink">Guest Lecturer (Graduate Program)</p>
+                <p>School of Information Studies McGill University, Montréal, QC, Canada</p>
+                <p>GLIS 702: Seminar in Information Studies (Topic: My PhD Journey... so far – In Person)</p>
+                <p>GLIS 601: Information and Society (Topic: Developing a Grant Application or Research Proposal – In Person)</p>
+                <p>GLIS 601: Information and Society (Topic: The profession, ethics, and copyright – In Person)</p>
+                <p>GLIS 611: Research Methods and Analysis (Topic: Fieldwork and Interviewing – In Person)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2012-2017</div>
+              <div>
+                <p class="font-semibold text-ink">Teaching Assistant (MLIS Program)</p>
+                <p>School of Information Studies McGill University, Montréal, QC, Canada</p>
+                <p>GLIS 602: Integrating Research and Practice (Winter 2017 – In Person)</p>
+                <p>GLIS 601: Information and Society (Fall/Winter 2014 – In Person)</p>
+                <p>GLIS 611: Research Methods and Analysis (Fall 2013 – In Person)</p>
+                <p>GLIS 601: Information and Society (Fall/Winter 2013 – In Person)</p>
+                <p>GLIS 601: Information and Society (Fall/Winter 2012 – In Person)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2011</div>
+              <div>
+                <p class="font-semibold text-ink">Teaching Assistant (Undergraduate Program)</p>
+                <p>Department of Anthropology, York University, Toronto, ON, Canada</p>
+                <p>ANTH 1110: Introduction to Social Anthropology (Fall/Winter 2011 – In Person)</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Professional</h3>
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2021</div>
+              <div>
+                <p class="font-semibold text-ink">Project Coordinator</p>
+                <p>Psychedelic Science Funders Collaborative (PSFC), San Francisco, CA, USA</p>
+                <p>Project Title: Oregon Data Collection Initiative (Independent Consultant)</p>
+                <p>Project Supervisor: Dr. Alexandre Lehmann Ph.D., Director of Scientific Collaborations</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2015-2018</div>
+              <div>
+                <p class="font-semibold text-ink">Board of Directors</p>
+                <p>Céu do Montréal, Montréal, QC, Canada</p>
+                <p>Project Title: CSDA Section 56 Exemption (Vice President)</p>
+                <p>Project Title: Estrela Fardamento (Project Manager)</p>
+                <p>Project Title: CdM Website (Communications Officer)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2017</div>
+              <div>
+                <p class="font-semibold text-ink">Research Consultant</p>
+                <p>Avataq Cultural Institute, Montréal, QC, Canada</p>
+                <p>Project Title: Database Finding Aid (Volunteer)</p>
+                <p>Project Supervisor: Sarah Ann Gauntlett MLIS</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2011-2013</div>
+              <div>
+                <p class="font-semibold text-ink">Archival Technician (Reserves Collection)</p>
+                <p>Archives gaies du Québec, Montréal, QC, Canada</p>
+                <p>Supervisor: Dr. Ross Higgins Ph.D.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Competitive Grants and Fellowships -->
+        <div class="cv-block">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4 pb-2 border-b border-borderSubtle">
+            Competitive Grants and Fellowships
+          </h2>
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2024</div>
+              <div>
+                <p class="font-semibold text-ink">NeuroInsight Marie-Sklodowska Curie Actions Postdoctoral Research Fellowship</p>
+                <p>€84,400 over 24 months</p>
+                <p>Project Title: Dementia Data Reciprocity Project (DDRP)</p>
+                <p>Supervisor: Dr. Amber Cushing Ph.D.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2014</div>
+              <div>
+                <p class="font-semibold text-ink">Social Science and Humanities Research Council of Canada (SSHRC) Doctoral Fellowship</p>
+                <p>$40,000 (CAD) over 24 months</p>
+                <p>Project Title: Exploring the Personal Financial Information Management of Young Adults</p>
+                <p>Supervisor: Dr. Karyn Moffatt Ph.D.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards, Honours and Scholarships -->
+        <div class="cv-block">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4 pb-2 border-b border-borderSubtle">
+            Awards, Honours and Scholarships
+          </h2>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Faculty</h3>
+          <div class="space-y-3 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2025</div>
+              <div>Integrity and Inclusion College Principal Award 2025-26 (Nomination), College of Social Science and Law, University College Dublin, non-monetary</div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Graduate</h3>
+          <div class="space-y-3 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2017</div>
+              <div>Grad Excellence Award, School of Information Studies, McGill University, $485 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2017</div>
+              <div>SIS Grad Travel Award, School of Information Studies, McGill University, $1000 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2016</div>
+              <div>SIS Grad Travel Award, School of Information Studies, McGill University, $1000 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2016</div>
+              <div>Grad Excellence Award, School of Information Studies, McGill University, $2000 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2015</div>
+              <div>GREAT Award, School of Information Studies, McGill University, $502 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2014</div>
+              <div>
+                <p>Best Paper Award, ACM Computer Supported Collaborative Work (CSCW 2014)</p>
+                <p>Title: Craving, Creating, and Constructing Comfort: Insights and Opportunities for Technology in Hospice, non-monetary</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2013</div>
+              <div>Graduate Excellence Award, School of Information Studies, McGill University, $3000 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2013</div>
+              <div>Graduate Excellence Award, School of Information Studies, McGill University, $2000 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2013</div>
+              <div>School of Information Studies Award, School of Information Studies, McGill University, $500 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2012</div>
+              <div>GREAT Award, School of Information Studies, McGill University, $675 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2012</div>
+              <div>Vivi Martin Fellowship in Information Studies, School of Information Studies, McGill University, $1500 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2012</div>
+              <div>Graduate Excellence Award, School of Information Studies, McGill University, $3600 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2011</div>
+              <div>Tim Casgrain Fellowship in Information Studies, School of Information Studies, McGill University, $10,000 (CAD) over 12 months</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2011</div>
+              <div>Graduate Excellence Fellowship, School of Information Studies, McGill University, $10,000 (CAD) over 12 months</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2010</div>
+              <div>York Graduate Scholarship (Summer), Department of Social Anthropology, York University</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2010</div>
+              <div>York Graduate Scholarship (Winter), Department of Social Anthropology, York University</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2010</div>
+              <div>John A. Price and Joan Rayfield Fieldwork Award, Department of Social Anthropology, York University, $500 (CAD)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2009</div>
+              <div>York Graduate Scholarship (Fall), Department of Social Anthropology, York University</div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Undergraduate</h3>
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2009</div>
+              <div>Peer Advising Distinction, Vanier College, York University, (non-monetary)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2009</div>
+              <div>Member of Dean's Honour Roll, Faculty of Arts, York University, (non-monetary)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2008</div>
+              <div>Member of Dean's Honour Roll, Faculty of Arts, York University, (non-monetary)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2007</div>
+              <div>York University Continuing Student Scholarship, Faculty of Arts, York University</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publications -->
+        <div class="cv-block">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4 pb-2 border-b border-borderSubtle">
+            Publications
+          </h2>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Peer-Reviewed Journal Articles</h3>
+          <div class="space-y-3.5 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[J4]</div>
+              <div>Ferguson, R. D. (Accepted, 4 Nov 2026). De Facto Personal Financial Archiving: opportunism, optimism and benign neglect of digital financial records among young adults aged 18-25. <em class="font-serif">Journal of Documentation</em>.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[J3]</div>
+              <div>Cushing A.L., Ferguson, R.D. (2026). Identifying the contours of personal archiving research: A scoping review. <em class="font-serif">Journal of Documentation</em>.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[J2]</div>
+              <div>Ferguson, R. D., Willson, R. (B.), &amp; Moffatt, K. (2025). “Am I being responsible?”: Navigating coming-of-age transitions through personal financial information management. <em class="font-serif">Journal of the Association for Information Science and Technology</em>, 1–18.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[J1]</div>
+              <div>Ferguson, R. D., Crist, E., Moffatt, K. (2017). A Framework for Negotiating Ethics in Sensitive Settings: Hospice as a Case Study, <em class="font-serif">Interacting with Computers</em>, Volume 29, Issue 1, 1 January 2017, Pages 10–26,</div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Edited Book Chapters</h3>
+          <div class="space-y-3.5 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[BC1]</div>
+              <div>Ferguson, R. D. (2017). Negotiating Consent, Compensation, and Privacy in Internet Research: PatientsLikeMe.com as a Case Study. In K. Kinder-Kurlanda, K. &amp; M. Zimmer (Eds.), <em class="font-serif">Internet Research Ethics for the Social Age: New Challenges, Cases, and Contexts</em>. Switzerland: Peter Lang.</div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Peer-Reviewed Conference Papers</h3>
+          <div class="space-y-3.5 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[C2]</div>
+              <div>Cushing, A. L., Rayes, V., Ferguson, R. D. (2023). Conversations on the Invisibility of PIM, Approaching Themes, and New Avenues of Research. <em class="font-serif">86th Annual Meeting of the American Society for Information, Science &amp; Technology (ASIS&amp;T 2023)</em>.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[C1]</div>
+              <div>Ferguson, R. D., Massimi, M. Crist, E., and Moffatt, K. (2014). Craving, Creating, and Constructing Comfort: Insights and Opportunities for Technology in Hospice [ACM CSCW Best Paper Award]. Proceedings of the <em class="font-serif">17th ACM Conference on Computer Supported Cooperative Work &amp; Social Computing (CSCW 2014)</em>, 1479–1490.</div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Peer-Reviewed Workshop Papers</h3>
+          <div class="space-y-3.5 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[W9]</div>
+              <div>Ferguson, R. D. (2025). De facto personal financial archives: Designing around opportunism, optimism, and benign neglect of personal financial information. Position paper submitted to <em class="font-serif">Workshop on the Future of Money and HCI. ACM Conference on Computer Human Interaction 2025</em>, Yokohama, JP.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[W8]</div>
+              <div>Ferguson, R. D. (2022). Personal Financial Records Management for Successful Aging and the Provision of Care. Position paper presented at Personal Information Management Workshop 2022, <em class="font-serif">Annual Meeting of the Association of Information Science and Technology (ASIS&amp;T 2022)</em>, Oct 29, 2022, Pittsburgh, PA, USA. .</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[W7]</div>
+              <div>Crist, E., Ferguson, R. D., and Moffatt, K. (2020). Exploring probes as a window into intimate interaction in hospice. Position paper presented at HCI at End of Life &amp; Beyond Workshop, <em class="font-serif">ACM Conference on Computer Human Interactions (CHI 2020)</em>, May 25, 2020 [Workshop held virtually due to COVID-19].</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[W6]</div>
+              <div>Ferguson, R. D., Yong, X., Pontual Falcão, T., and Moffatt, K. (2017). "I Crack My Brain": the Gap Between Older Adults' Efforts and Participatory Design Demands. Position paper presented at Problems in Practice: Understanding Design Research by Critiquing Cases Workshop, <em class="font-serif">ACM Conference on Computer Human Interactions (CHI 2017)</em>, May 7, 2017, Denver, CO, USA.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[W5]</div>
+              <div>Ferguson, R. D. (2016). Ethics and the Long-Term Management of Personal Information. Position paper presented at the Personal Information Management (PIM) Workshop at Association of Computing Machinery's (ACM) Conference on Computer-Human Interactions (CHI) 2016. May 7, 2016, San Jose, CA, USA.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[W4]</div>
+              <div>Ferguson, R. D. (2014). Getting Personal: Bereavement Interviewing and Intervening. Position paper presented at Co-creating &amp; Identity-Making in CSCW: Revisiting Ethics in Design Research Workshop, <em class="font-serif">ACM Conference on Computer Supported Cooperative Work &amp; Social Computing (CSCW 2014)</em>, Feb 16, 2014, Baltimore, MD, USA.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[W3]</div>
+              <div>Ferguson, R. D., Moffatt, K., and Massimi, M. (2013). Formal and informal messages: Early reflections on how context and content influence ICT use at the end-of-life. Position paper presented at Beyond Formality: Informal Communication in Health Practices Workshop, the <em class="font-serif">ACM Conference on Computer Supported Cooperative Work &amp; Social Computing (CSCW 2013)</em>, Feb 24, 2013, San Antonio, TX, USA.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[W2]</div>
+              <div>Ferguson, R. D. (2013). Using the Information Senses Framework to Think About Patient-Centered Biomedical Recordkeeping. Position paper presented at Beyond Formality: Informal Communication in Health Practices Workshop, <em class="font-serif">ACM Conference on Computer Supported Cooperative Work &amp; Social Computing (CSCW 2013)</em>, Feb 24, 2013, San Antonio, TX, USA.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[W1]</div>
+              <div>Ferguson, R. D. (2013). An Anthropological Approach to Personal Information Management, Position paper presented at Personal Information Management Workshop 2013: Beyond the Cloud: Rethinking Information Boundaries, <em class="font-serif">Annual Meeting of the Association of Information Science and Technology (ASIS&amp;T 2013)</em>, Nov 1, 2013, Montréal, QC, Canada.</div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Peer-Reviewed Conference Presentations</h3>
+          <div class="space-y-3.5 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[CP6]</div>
+              <div>Cushing, A. L., &amp; Ferguson, R. D. (2025). Scoping personal archives: critical reflections on a methodological approach. Presentation at <em class="font-serif">Libraries and Information Institutions in the Digital Age (LIDA 2025)</em>. Dubrovnik, Croatia.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[CP5]</div>
+              <div>Dorey, J., &amp; Ferguson, R. D. (2017). Research Ethics and protecting your research participants. Presentation at <em class="font-serif">Archival Education Research Institute (AERI 2017)</em>. Toronto, ON, Canada.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[CP4]</div>
+              <div>Ferguson, R. D. (2017). Exploring the personal financial information management of young adults. Paper Presentation at <em class="font-serif">Personal Digital Archiving (PDA 2017)</em>, Palo Alto, CA, USA.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[CP3]</div>
+              <div>Ferguson, R. D. (2017). Opening the Door: The Story of Céu do Montréal’s Quest for Religious Freedom in Canada. Presentation at <em class="font-serif">Mapping the Mind Conference</em> 2017, Toronto, ON, Canada.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[CP2]</div>
+              <div>Ferguson, R. D. (2015). In Interfaces We Trust? Exploring Preservation of Personal Financial Information Among Young Adults. Paper Presentation at <em class="font-serif">Archival Education Research Institute, (AERI 2015)</em>, College Park, MD, USA.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[CP1]</div>
+              <div>Ferguson R. D. (2013). From expectation to reality: an exploration of patients’ perspectives on reciprocity and fair use of data within Patientslikeme.com. Paper Presentation at <em class="font-serif">6th Annual Web2.U Symposium 2013</em>. Montréal, QC, Canada.</div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Refereed Poster Presentations</h3>
+          <div class="space-y-3.5 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[P7]</div>
+              <div>Ferguson, R. D. (2025). Dementia Data Reciprocity Project (DDRP). 17th International Dementia Conference, Athlone, Ireland.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[P6]</div>
+              <div>Pontual Falcão, T., Yong, X., Sulmont, E., Ferguson, R. D., and Moffatt, K. (2017). A Digital Pen and Paper Email System for Older Adults. Paper Adjunct Publication of the <em class="font-serif">30th Annual ACM Symposium on User Interface Software and Technology, UIST '17</em>, 189–191. doi:</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[P5]</div>
+              <div>Ferguson, R. D., Massimi, M., Crist, E., and Moffatt, K. (2013). Supporting communication at the end-of-life: Comparing ICT use by families in hospice settings. Poster presentation at the <em class="font-serif">Annual General Meeting of the Graphics, Animation and New media (GRAND) Network of Centers of Excellence, (GRAND 2013)</em>, Toronto, ON.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[P4]</div>
+              <div>Ferguson, R. D. (2013). The Information Senses of Whole Person Care: A PatientsLIkeMe.com Case Study. Poster presentation at <em class="font-serif">First World Congress on Whole Person Care, WPC 2013</em>, Montréal, QC.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[P3]</div>
+              <div>Ferguson, R. D. (2013). Exploring Emergent Research Ethics and Attitudes Towards Privacy on PatientsLikeMe.com. Poster Presentation at <em class="font-serif">Social Media and Society, SMS 2013</em>, Halifax, NS.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[P2]</div>
+              <div>Ferguson, R. D. (2012). What Does Your Username and Picture Mean/Come From: Serendipitous Identity Discovery when Data-Mining Personal Health Information. Poster Presentation at <em class="font-serif">SCORE: Serendipity, Chance and Opportunity in Information Discovery Workshop 2013</em>, School of Information Studies, Montréal, QC.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[P1]</div>
+              <div>Ferguson, R. D. (2009). Campus Friction: An Ethnographic Exploration of Protest in Vari Hall. Paper Presentation at <em class="font-serif">Playing the Field Student Conference 2009</em>, Toronto, ON.</div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Invited Talks</h3>
+          <div class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[T1]</div>
+              <div>Ferguson, R. D. (2025) Discussant for UCD Postdocs Spotlights Seminar 3: “Data, data everywhere…” But what to do with it? University College Dublin, Ireland.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[4.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">[T1]</div>
+              <div>Ferguson, R. D. (2023) Coming of Age Through Personal Finance. Paper presented at Ofer Bergman’s Personal Information Management (PIM) Virtual Seminar, on 19 January.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Research Institutes -->
+        <div class="cv-block">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4 pb-2 border-b border-borderSubtle">
+            Research Institutes
+          </h2>
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2023</div>
+              <div>Mentee, Consortium for the Science of Sociotechnical Systems (CSST) Summer Research Institute. Boulder, CO.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2017</div>
+              <div>Mentee, Archival Education Research Institute (AERI). Toronto, ON.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2015</div>
+              <div>Mentee, Archival Education Research Institute (AERI) College Park, MD.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service -->
+        <div class="cv-block">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4 pb-2 border-b border-borderSubtle">
+            Service
+          </h2>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Professional</h3>
+          <div class="space-y-3 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2026</div>
+              <div>Board of Directors, Library Association of Ireland</div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">Academic</h3>
+          <div class="space-y-3 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2025</div>
+              <div>Paper Reviewer, Journal of Documentation</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2024</div>
+              <div>Paper Reviewer, Journal of Documentation</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2024</div>
+              <div>Paper Reviewer, Journal of Information Processing and Management</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2023</div>
+              <div>Poster Reviewer, ACM CSCW Conference on Computer Supported Collaborative Work</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2023</div>
+              <div>Paper Reviewer, International Journal of Human-Computer Studies</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2023</div>
+              <div>Paper Reviewer, ACM DIS Conference on Designing Interactive Systems</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2023</div>
+              <div>Paper Reviewer, ACM CHI Conference on Human Factors in Computing Systems</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2018</div>
+              <div>Paper Reviewer, ACM CHI Conference on Human Factors in Computing Systems</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2018</div>
+              <div>Student Volunteer, ACM CHI 2018 Conference on Human Factors in Computing Systems, Montréal, QC</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2017</div>
+              <div>Paper Reviewer, ACM CHI Conference on Human Factors in Computing Systems</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2017</div>
+              <div>Poster Reviewer, ACM CSCW Conference on Computer Supported Collaborative Work</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2017</div>
+              <div>Doctoral Organizing Subcommittee, Archival Education Research Institute (AERI), Toronto, ON</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2017</div>
+              <div>Student Volunteer, ACM CHI 2017 Conference on Human Factors in Computing Systems, Denvir, CO</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2016</div>
+              <div>Paper Reviewer, ACM CSCW Conference on Computer Supported Collaborative Work</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2015</div>
+              <div>Paper Reviewer, ACM CHI Conference on Human Factors in Computing Systems</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2015</div>
+              <div>Poster Reviewer, ACM CSCW Conference on Computer Supported Collaborative Work</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2014</div>
+              <div>Paper Reviewer, ACM CHI Conference on Human Factors in Computing Systems</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2013</div>
+              <div>Student Volunteer, Annual Meeting of Association of Information Science and Technology (ASIS&amp;T), Montréal, QC</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2010</div>
+              <div>Conference Treasurer, Ethnographic Appetites and Feeding the Senses Graduate Student Conference, York University Social Anthropology Graduates Association (SAGA)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2009</div>
+              <div>Conference Banquet Coordinator, Playing the Field Graduate Student Conference, York University Social Anthropology Graduates Association (SAGA)</div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-teal mt-4 mb-3">University</h3>
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2024-2025</div>
+              <div>Postdoctoral Representative, Research Impact and Innovation Committee (RIIC), College of Social Sciences and Law, University College Dublin</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2024-2025</div>
+              <div>Postdoctoral Representative, School of Information and Communication Studies, University College Dublin</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2017</div>
+              <div>Doctoral Student Representative, Information Studies Cyclical Program Review, School of Information Studies, McGill University</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2016</div>
+              <div>Co-organizer, Montréal Psychedelic Dinner featuring Dr. Rick Doblin, Canadian Students for Sensible Drug Policy (CSSDP) McGill Chapter</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2015</div>
+              <div>Secretary, Association for Information Science and Technology (ASIS&amp;T) Montréal Student’s Chapter, McGill University</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2014</div>
+              <div>Communications Officer, Association for Information Science and Technology (ASIS&amp;T) Montréal Student’s Chapter, McGill University</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2013</div>
+              <div>Doctoral Program Representative, McGill Library and Information Studies Student's Association (MISSA), McGill University</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2010</div>
+              <div>Association President, York University Social Anthropology Graduates Association (SAGA), York University</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2009</div>
+              <div>Association Treasurer, York University Social Anthropology Graduates Association (SAGA), York University</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2008</div>
+              <div>Undergraduate Peer Advisor, Vanier College, York University</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2007</div>
+              <div>Undergraduate Representative, SEXGEN Committee, York University</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Association Memberships -->
+        <div class="cv-block">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4 pb-2 border-b border-borderSubtle">
+            Association Memberships
+          </h2>
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2025-Present</div>
+              <div>Member, Library Association of Ireland</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2024-Present</div>
+              <div>Member, Association for Information Science and Technology (ASIS&amp;T)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2025-2026</div>
+              <div>Member, Association for Computing Machinery (ACM)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2014-2023</div>
+              <div>Student Member, Association for Computing Machinery (ACM)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2014-2023</div>
+              <div>Student Member, Association for Information Science and Technology (ASIS&amp;T)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2012-2023</div>
+              <div>Student Member, McGill Information Studies Students Association (MISSA)</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2015-2017</div>
+              <div>Collective Member, Canadian Students for Sensible Drug Policy (CSSDP) McGill Chapter</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-1 sm:gap-4">
+              <div class="font-medium text-muted">2014-2016</div>
+              <div>Student Member, Association for Information Science and Technology (ASIS&amp;T) Montréal Student’s Chapter, McGill University</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification for Clipboard Copy -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-ink text-white text-sm px-4 py-2.5 rounded-lg shadow-lg">
+    Email address copied to clipboard
+  </div>
+
+  <!-- Refined Footer -->
+  <footer id="site-footer" class="border-t border-borderSubtle bg-white/50 mt-16">
+    <div class="max-w-4xl mx-auto px-6 sm:px-8 py-8">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted">
+        <p>&copy; <span id="current-year">2026</span> Robert Douglas Ferguson. All rights reserved.</p>
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <a href="#home" data-route="home" class="route-trigger hover:text-teal transition-colors">Home</a>
+          <a href="#research" data-route="research" class="route-trigger hover:text-teal transition-colors">Research</a>
+          <a href="#publications" data-route="publications" class="route-trigger hover:text-teal transition-colors">Publications</a>
+          <a href="#cv" data-route="cv" class="route-trigger hover:text-teal transition-colors">CV</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SPA Routing & Interaction Logic -->
+  <script>
+    (function () {
+      const validRoutes = ['home', 'research', 'publications', 'cv'];
+      const views = {
+        home: document.getElementById('view-home'),
+        research: document.getElementById('view-research'),
+        publications: document.getElementById('view-publications'),
+        cv: document.getElementById('view-cv')
+      };
+      const navLinks = document.querySelectorAll('header .nav-link');
+      const siteFooter = document.getElementById('site-footer');
+
+      /**
+       * Switches the active SPA view smoothly and updates navigation states.
+       * @param {string} routeName - 'home', 'research', 'publications', or 'cv'
+       * @param {boolean} updateHash - whether to push/update window.location.hash
+       */
+      function navigateTo(routeName, updateHash = true) {
+        const target = validRoutes.includes(routeName) ? routeName : 'home';
+
+        // Update URL hash without triggering duplicate scroll jumps
+        if (updateHash && window.location.hash !== '#' + target) {
+          history.pushState(null, '', '#' + target);
+        }
+
+        // Update top navigation active styling
+        navLinks.forEach(link => {
+          const isMatch = link.getAttribute('data-route') === target;
+          if (isMatch) {
+            link.classList.add('active', 'text-teal');
+            link.classList.remove('text-muted');
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.classList.remove('active', 'text-teal');
+            link.classList.add('text-muted');
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        // Transition views smoothly
+        Object.keys(views).forEach(key => {
+          const el = views[key];
+          if (!el) return;
+          if (key === target) {
+            el.classList.add('active');
+            // Allow browser paint before triggering fade-in transition
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                el.classList.add('visible');
+              });
+            });
+          } else {
+            el.classList.remove('visible', 'active');
+          }
+        });
+
+        // Update document title for context
+        const titleMap = {
+          home: 'Dr. Robert Douglas Ferguson | University College Dublin',
+          research: 'Research | Dr. Robert Douglas Ferguson',
+          publications: 'Publications | Dr. Robert Douglas Ferguson',
+          cv: 'Curriculum Vitae | Dr. Robert Douglas Ferguson'
+        };
+        document.title = titleMap[target];
+
+        // Scroll smoothly to top of viewport on route change
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Attach click listeners to all route triggers
+      document.querySelectorAll('.route-trigger').forEach(trigger => {
+        trigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          const route = this.getAttribute('data-route');
+          navigateTo(route, true);
+        });
+      });
+
+      // Handle browser back/forward buttons
+      window.addEventListener('hashchange', function () {
+        const hashRoute = window.location.hash.replace('#', '').toLowerCase();
+        navigateTo(hashRoute || 'home', false);
+      });
+
+      // Initialize route on page load
+      window.addEventListener('DOMContentLoaded', function () {
+        const initialHash = window.location.hash.replace('#', '').toLowerCase();
+        navigateTo(validRoutes.includes(initialHash) ? initialHash : 'home', false);
+
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+
+        initPublicationsFilter();
+      });
+    })();
+
+    /**
+     * Interactive filtering and keyword search for the Publications page.
+     */
+    let activePubCategory = 'all';
+
+    function initPublicationsFilter() {
+      const filterButtons = document.querySelectorAll('.pub-filter-btn');
+      const searchInput = document.getElementById('pub-search-input');
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          activePubCategory = this.getAttribute('data-pub-filter');
+
+          filterButtons.forEach(b => {
+            if (b === this) {
+              b.classList.add('active', 'bg-teal', 'text-white');
+              b.classList.remove('bg-white', 'text-muted', 'border', 'border-borderSubtle');
+            } else {
+              b.classList.remove('active', 'bg-teal', 'text-white');
+              b.classList.add('bg-white', 'text-muted', 'border', 'border-borderSubtle');
+            }
+          });
+
+          applyPublicationsFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyPublicationsFilter);
+      }
+    }
+
+    function applyPublicationsFilter() {
+      const searchInput = document.getElementById('pub-search-input');
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const groups = document.querySelectorAll('.pub-group');
+      const emptyState = document.getElementById('pub-empty-state');
+      let totalVisibleItems = 0;
+
+      groups.forEach(group => {
+        const items = group.querySelectorAll('.pub-item');
+        let groupVisibleCount = 0;
+
+        items.forEach(item => {
+          const itemCategory = item.getAttribute('data-category');
+          const matchesCategory = activePubCategory === 'all' || itemCategory === activePubCategory;
+          const matchesQuery = !query || item.textContent.toLowerCase().includes(query);
+
+          if (matchesCategory && matchesQuery) {
+            item.classList.remove('hidden');
+            groupVisibleCount++;
+            totalVisibleItems++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        if (groupVisibleCount > 0) {
+          group.classList.remove('hidden');
+        } else {
+          group.classList.add('hidden');
+        }
+      });
+
+      if (emptyState) {
+        if (totalVisibleItems === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+    }
+
+    function resetPubFilters() {
+      const searchInput = document.getElementById('pub-search-input');
+      if (searchInput) searchInput.value = '';
+      const allBtn = document.querySelector('.pub-filter-btn[data-pub-filter="all"]');
+      if (allBtn) allBtn.click();
+    }
+
+    /**
+     * Copies email address to clipboard using execCommand fallback for iframe compatibility.
+     * @param {string} text
+     */
+    function copyEmail(text) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied ' + text + ' to clipboard');
+      } catch (err) {
+        showToast('Could not copy email address');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
