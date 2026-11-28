@@ -273,7 +273,17 @@
 
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-borderSubtle transition-colors">
-    <div class="max-w-4xl mx-auto px-6 sm:px-8 py-5 flex items-center justify-end">
+    <div class="max-w-4xl mx-auto px-6 sm:px-8 py-5 flex items-center justify-between gap-4">
+      <!-- Left-Justified Illustrated Persona Avatar (sized to preserve header height) -->
+      <a href="#home" data-route="home" aria-label="Robert Douglas Ferguson — Home" class="route-trigger shrink-0 inline-flex items-center rounded-full ring-1 ring-borderSubtle hover:ring-teal transition-all overflow-hidden w-8 h-8 bg-teal-light">
+        <img
+          src="Gemini_Generated_Image_w0a6xgw0a6xgw0a6.jpg"
+          alt="Robert Douglas Ferguson persona"
+          onerror="this.onerror=null;this.src='https://placehold.co/64x64/0F5257/FFFFFF?text=RF';"
+          class="w-full h-full object-cover object-top"
+        />
+      </a>
+
       <nav aria-label="Primary Navigation" class="flex flex-wrap items-center justify-end gap-x-6 sm:gap-x-8 gap-y-2 text-sm sm:text-base font-medium">
         <a href="#home" data-route="home" class="nav-link route-trigger active text-teal transition-colors py-1">
           Home
